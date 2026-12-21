@@ -9,7 +9,7 @@ THRESHOLD = 95 # Minimum sensor reading to detect a victim
 
 # Creating a scenario with a grid, rubble, and a victim
 def reset_grid():
-    ss = st.session_state
+    ss = st.session_state #We use session state to in each rerun it would't be create a new grid and victim.
     ss.grid = add_rubble(create_grid())
     ss.victim = place_victim()
     ss.planned_path = generate_grid_search_path()
@@ -46,8 +46,8 @@ def run_simulation():
 st.title("RescueGrid", text_alignment = "center", icon = "🚁")
 st.markdown(
     '<div style= "text-align: center; font-size: 18px; color: #FFF8E7";>A python-based search and rescue simulation in a disaster area .</div>',
-    unsafe_allow_html = True,)
-
+    unsafe_allow_html = True,
+    )
 col1, col2, col3 = st.columns(3)
 col1.button("Step by step search ", on_click = step, key= "step", icon = "⏭️")
 col2.button("Run Search", on_click = run_simulation, key= "run", icon = "▶️")
@@ -70,3 +70,18 @@ def color(v):
 
 table = pd.DataFrame([[display_cell(x, y) for x in range(10)] for y in range(10)])
 st.dataframe(table.style.map(color))
+
+#
+ss = st.session_state
+scanned = sum(v is not None for row in ss.sensor_readings for v in row)
+if ss.found:
+    st.success(f"Estimated location: {ss.found} ({scanned} cell scanned)")
+elif ss.finished:
+    st.warning("No cell exceeding the threshold was found.")
+else:
+    st.info(f"Scanned cell: {scanned}")
+
+if st.checkbox("Development mode", key = "dev"):
+    st.write("Real victim:", ss.victim)
+    if ss.found:
+        st.write("Is the prediction correct?", ss.found == ss.victim)
