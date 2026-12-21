@@ -28,7 +28,7 @@ def step():
     if ss.finished:
         return
     x, y = ss.drone 
-    ss.sensor_readings[y][x] = read_sensor(ss.drone, ss.victim)
+    ss.sensor_readings[y][x] = round(read_sensor(ss.drone, ss.victim))
     if ss.sensor_readings[y][x] >= THRESHOLD:
         ss.found = ss.drone
         ss.finished = True
@@ -44,8 +44,29 @@ def run_simulation():
         step()
 
 st.title("RescueGrid", text_alignment = "center", icon = "🚁")
+st.markdown(
+    '<div style= "text-align: center; font-size: 18px; color: #FFF8E7";>A python-based search and rescue simulation in a disaster area .</div>',
+    unsafe_allow_html = True,)
+
 col1, col2, col3 = st.columns(3)
 col1.button("Step by step search ", on_click = step, key= "step", icon = "⏭️")
 col2.button("Run Search", on_click = run_simulation, key= "run", icon = "▶️")
 col3.button("Reset the grid", on_click = reset_grid, key = "reset", icon = "🔄")
 
+# Display the grid and sensor readings
+DRONE = "🚁"
+def display_cell(x, y):
+    if (x, y) == st.session_state.drone:
+        return DRONE
+    value = st.session_state.sensor_readings[y][x]
+    return " " if value is None else str(value)
+
+def color(v):
+    if v == DRONE:
+        return "background-color: #800020"
+    if v == " ":
+        return "background-color: #FDBCB4"
+    return "background-color: #F08080"
+
+table = pd.DataFrame([[display_cell(x, y) for x in range(10)] for y in range(10)])
+st.dataframe(table.style.map(color))
