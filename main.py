@@ -2,7 +2,7 @@ import pandas as pd
 import streamlit as st
 
 from environment import create_grid, add_rubble, place_victim
-from search1 import generate_grid_search_path
+from search import generate_grid_search_path
 from sensor import read_sensor
 
 THRESHOLD = 95 # Minimum sensor reading to detect a victim
@@ -16,11 +16,14 @@ def reset_grid():
     ss.step_index = 0
     ss.drone = ss.planned_path[0]
     ss.sensor_readings = [[None] * 10 for _ in range(10)]  # Initialize sensor readings grid
+    ss.victim_score = round(read_sensor(ss.victim, ss.victim))
     ss.found = None
     ss.finished = False
 
 if "grid" not in st.session_state:
     reset_grid()
+if "victim_score" not in st.session_state:
+    st.session_state.victim_score = round(read_sensor(st.sessions_state.victim, st.session_state.victim))
 
 # Step through the planned path
 def step():
@@ -46,8 +49,7 @@ def run_simulation():
 st.title("RescueGrid", text_alignment = "center", icon = "🚁")
 st.markdown(
     '<div style= "text-align: center; font-size: 18px; color: #FFF8E7";>A python-based search and rescue simulation in a disaster area .</div>',
-    unsafe_allow_html = True,
-    )
+    unsafe_allow_html = True,)
 col1, col2, col3 = st.columns(3)
 col1.button("Step by step search ", on_click = step, key= "step", icon = "⏭️")
 col2.button("Run Search", on_click = run_simulation, key= "run", icon = "▶️")
@@ -71,7 +73,7 @@ def color(v):
 table = pd.DataFrame([[display_cell(x, y) for x in range(10)] for y in range(10)])
 st.dataframe(table.style.map(color))
 
-#
+#Search result
 ss = st.session_state
 scanned = sum(v is not None for row in ss.sensor_readings for v in row)
 if ss.found:
@@ -83,5 +85,6 @@ else:
 
 if st.checkbox("Development mode", key = "dev"):
     st.write("Real victim:", ss.victim)
+    st.write("Score of victim:", ss.victim_score)
     if ss.found:
         st.write("Is the prediction correct?", ss.found == ss.victim)
