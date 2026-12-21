@@ -1,0 +1,23 @@
+import pandas as pd
+import streamlit as st
+
+from environment import create_grid, add_rubble, place_victim
+from search1 import generate_grid_search_path
+from sensor import read_sensor
+
+THRESHOLD = 95 # Minimum sensor reading to detect a victim
+
+# Creating a scenario with a grid, rubble, and a victim
+def reset_grid():
+    ss = st.session_state
+    ss.grid = add_rubble(create_grid())
+    ss.victim = place_victim()
+    ss.planned_path = generate_grid_search_path()
+    ss.step_index = 0
+    ss.drone = ss.planned_path[0]
+    ss.sensor_readings = [[None] * 10 for _ in range(10)]  # Initialize sensor readings grid
+    ss.found = None
+    ss.finished = False
+
+if "grid" not in st.session_state:
+    reset_grid()
