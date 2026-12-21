@@ -10,4 +10,9 @@ def add_rubble(grid):
                 for x in range(10):
                         grid[y][x] = random.randint(0 , 3)
                         
-        return grid     
+        return grid
+     
+def place_victim():
+        x= random.randint(0,9)
+        y= random.randint(0,9)
+        return (x,y)
