@@ -1,5 +1,3 @@
-from environment import create_grid
-grid =create_grid()
 
 def generate_grid_search_path(size=10):
     path=[]
