@@ -2,6 +2,8 @@
 
 ## 1. Introduction
 
+RescueGrid is a Python-based drone simulation designed to locate trapped survivors in disaster areas. The main goal is to compare Systematic Grid Search and Adaptive Search algorithms using simulated sensor data and evaluate their efficiency.
+
 ## 2. Related Work
 
 Unmanned Aerial Vehicles (UAVs) are increasingly used in search and rescue operations. They help rescue teams monitor areas and detect possible victims [1].
@@ -13,20 +15,23 @@ RescueGrid applies these concepts in a simplified simulation using a virtual dro
 
 ## 3. Requirements and Scope
 
-**Functional requirements**
--A 10x10 grid with rubble density from 0 to 3 in each cell.
--One victim at a random cell.
--A drone that starts at (0,0) and a noisy sensor that gives a score from 0 to 100.
--Two search algorithms: Grid Search and Adaptive Search.
--A basic streamlit interface that shows the grid, the drone and the search result.
+### Functional requirements
 
-**Non-functional requirements**
--Simple to use, readable code, repeatable test.
+- A 10x10 grid with rubble density from 0 to 3 in each cell.
+- One victim at a random cell.
+- A drone that starts at (0,0) and a noisy sensor that gives a score from 0 to 100.
+- Two search algorithms: Grid Search and Adaptive Search.
+- A basic streamlit interface that shows the grid, the drone and the search result.
 
-**Scope**
--MVP: grid, one sensor, Grid search, simple interface.
--Final version: Adaptive search, heatmap, comparison of two algorithms.
--Out of scope: real drones, real sensors, real rubble, and devices carried by the victim.
+### Non-functional requirements
+
+- Simple to use, readable code, repeatable test.
+
+### Scope
+
+- MVP: grid, one sensor, Grid search, simple interface.
+- Final version: Adaptive search, heatmap, comparison of two algorithms.
+- Out of scope: real drones, real sensors, real rubble, and devices carried by the victim.
 
 ## 4. Design
 
@@ -48,7 +53,8 @@ If the sensor reading reaches or exceeds 95, the victim is considered detected a
 
 ### 4.4 Testing
 
-The algorithm was tested for path length, unique coordinates, valid boundaries, and adjacent movements. All tests passed successfully.
+The algorithm was tested for path length, unique coordinates, valid boundaries, and adjacent movements.
+
 ## 5. Team Contributions
 
 ## 6. Testing
@@ -58,7 +64,6 @@ The algorithm was tested for path length, unique coordinates, valid boundaries, 
 ## 8. Conclusion
 
 ## 9.References
-## References
 
 [1] Lyu, M., Zhao, Y., Huang, C., and Huang, H. (2023). "Unmanned Aerial Vehicles for Search and Rescue: A Survey." *Remote Sensing*, 15(13), 3266. https://doi.org/10.3390/rs15133266
 
