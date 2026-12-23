@@ -3,9 +3,6 @@
 ## 1. Introduction
 
 ## 2. Related Work
-## 2. Related Work
-
-## 2. Related Work
 
 Unmanned Aerial Vehicles (UAVs) are increasingly used in search and rescue operations. They help rescue teams monitor areas and detect possible victims [1].
 
