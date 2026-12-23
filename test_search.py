@@ -17,7 +17,7 @@ for i in range (len(path)-1):
 
     distance =abs(x2-x1)+abs(y2-y1)
     assert distance ==1
-print("ALL GRİD SEARCH TESTS PASSED!")
+print("ALL GRID SEARCH TESTS PASSED!")
 
 valid_count=0
 invalid_count=0
