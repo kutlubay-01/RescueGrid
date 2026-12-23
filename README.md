@@ -38,7 +38,7 @@ cd RescueGrid
 ### 3. Install the required libraries
 
 ```bash
-python -m pip install streamlit pandas
+python -m pip install requirement.txt
 ```
 
 ## How to Run
