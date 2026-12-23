@@ -14,7 +14,7 @@ RescueGrid applies these concepts in a simplified simulation using a virtual dro
 
 ## 3. Requirements and Scope
 
-## Functional requirements
+### Functional requirements
 
 - A 10x10 grid with rubble density from 0 to 3 in each cell.
 - One victim at a random cell.
@@ -22,11 +22,11 @@ RescueGrid applies these concepts in a simplified simulation using a virtual dro
 - Two search algorithms: Grid Search and Adaptive Search.
 - A basic streamlit interface that shows the grid, the drone and the search result.
 
-## Non-functional requirements
+### Non-functional requirements
 
 - Simple to use, readable code, repeatable test.
 
-## Scope
+### Scope
 
 - MVP: grid, one sensor, Grid search, simple interface.
 - Final version: Adaptive search, heatmap, comparison of two algorithms.
